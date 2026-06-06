@@ -99,11 +99,10 @@ def get_historic_weather_min_max(
 
 
 if __name__ == "__main__":
-    weather = get_historic_weather_min_max(start_date="2026-06-01", end_date="2026-06-05")
-    print(weather)
+    start_of_month = date.today().replace(day=1).isoformat()
+    end_of_month = (date.today() - timedelta(days=1)).isoformat()
+
+    weather = get_historic_weather_min_max(start_date=start_of_month, end_date=end_of_month)
+
     for day in weather:
-        print(
-            f"{day['date']} - {day['location']}: "
-            f"min {day['min_temp']}°{day['unit']}, "
-            f"max {day['max_temp']}°{day['unit']}"
-        )
+        print(f"{day['date']},{day['max_temp']},{day['min_temp']}")
