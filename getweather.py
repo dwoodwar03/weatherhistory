@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-
+import calendar
 import json
 import os
+import argparse
+
 from datetime import date, timedelta
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -99,8 +101,20 @@ def get_historic_weather_min_max(
 
 
 if __name__ == "__main__":
-    start_of_month = date.today().replace(day=1).isoformat()
-    end_of_month = (date.today() - timedelta(days=1)).isoformat()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("-p", "--previous-month", action="store_true", help="Return Temps for previous month")
+    args = parser.parse_args()
+
+    yesterday = date.today() - timedelta(days=1)
+
+    if args.previous_month:
+        start = (yesterday - timedelta(yesterday.day)).replace(day=1)
+        start_of_month = start.isoformat()
+        last_day_number = calendar.monthrange(start.year, start.month)[1]
+        end_of_month = start.replace(day=last_day_number).isoformat()
+    else:
+        start_of_month = yesterday.replace(day=1).isoformat()
+        end_of_month = yesterday.isoformat()
 
     weather = get_historic_weather_min_max(start_date=start_of_month, end_date=end_of_month)
 
